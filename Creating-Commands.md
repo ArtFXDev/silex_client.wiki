@@ -1,3 +1,5 @@
+A command is a standalone script that can be called from an action query. It#  is meant to be reused in different actions, like a function.
+
 ### Structure
 
 You can create your commands in silex_client/commands folder, or in a subfolder of it. Be careful if you change a command of place, you need to change the path in every actions that use the command you moved.
