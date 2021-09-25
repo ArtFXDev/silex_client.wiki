@@ -8,8 +8,8 @@ You can create your actions in config/actions folder, or in a subfolder of it.
 📦config
  ┗ 📂actions
    ┣ 📂action_category
-   ┃ ┗ 📜your_action.py
-   ┗ 📜your_action.py
+   ┃ ┗ 📜your_action.yml
+   ┗ 📜your_action.ymk
 ```
 
 ### Definition schema
