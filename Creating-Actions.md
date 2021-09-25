@@ -17,13 +17,13 @@ You can create your actions in config/actions folder, or in a subfolder of it.
 An action definition is a yaml file that defines the commands to execute and there parameters. You can define multiple actions in one file but we usually avoid it, the yaml must correspond to the following schema:
 
 ```
-<name_of_the_action>:
+<action_name>:
   steps:
-    <name_of_the_step>:
+    <step_name>:
       label: <pretty name of the step>
       index: <index used to define the order of execution, it allows to insert new steps between existing steps>
       commands:
-        <name_of_the_command>:
+        <command_name>:
           path: <path.to.the.command.definition>
           tooltip: <Short help message for the user>
           parameters:
@@ -42,10 +42,23 @@ Example:
 - To make your entire action inherit from an other
 
 ```
-action_name: !inherit
-  parent: "./action_name.yml"
-  key: "action_name"
+<action_name>: !inherit
+  parent: "./<action_name>.yml"
+  key: "<action_name>"
 
   steps:
+
     ...
+```
+
+- To make only a step inherit from an step from an other action
+```
+<action_name>:
+  steps:
+    <step_name>:
+      parent: "./<action_name>.yml"
+      key: "<action_name>.steps.<step_name>"
+      commands:
+     
+        ...
 ```
