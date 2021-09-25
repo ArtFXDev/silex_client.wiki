@@ -1,1 +1,1 @@
-![unit test](https://github.com/ArtFXDev/silex_client/actions/workflows/unittest.yml/badge.svg)
+![pytest](https://github.com/ArtFXDev/silex_client/actions/workflows/unittest.yml/badge.svg)
