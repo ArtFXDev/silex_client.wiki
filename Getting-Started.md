@@ -1,4 +1,4 @@
-### Prerequisites:
+### Prerequisites
 
 - python 3.7
 - REZ
