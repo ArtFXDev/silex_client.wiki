@@ -16,6 +16,8 @@ A command is a class that must inherit from CommandBase.
 
 ```from silex_client.action.command_base import CommandBase```
 
+#### Member variables
+
 You can override two member variables:
 - parameters: a dict that represent the parameters the command takes in. The dict must correspond to the following schema:
 
@@ -35,3 +37,13 @@ This is to make sure your command is only executed in certain contexts. For exam
 ```
 
 Means that your command can only be executed in a context where the user is connected and currently working on a shot.
+
+#### Member methods
+
+You must override the method async __call__ to implement the actual code that will run when an action is executed. The async __call__ method takes 3 parameters:
+
+- upstream: Any: The returned value of the previous command that were executed
+- parameters: dict: A dict of "parameter_name": <parameter_value> for this command
+- action_query: ActionQuery: The action that called this command. You can access the websocket connection, the async event loop, and the action buffer from it.
+
+Don't forget that the command is executed in an asyncio event loop. You can use await to stop the execution of the command and make it restart at any point.
