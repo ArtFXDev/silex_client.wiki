@@ -9,7 +9,7 @@ You can create your actions in config/actions folder, or in a subfolder of it.
  ┗ 📂actions
    ┣ 📂action_category
    ┃ ┗ 📜your_action.yml
-   ┗ 📜your_action.ymk
+   ┗ 📜your_action.yml
 ```
 
 ### Definition schema
