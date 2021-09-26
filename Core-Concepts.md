@@ -23,3 +23,16 @@ As an example, for one action publish, silex_client would have to chose accordin
 
 An action is represented by an ActionQuery object. This object is meant to keep track of the progression of the action and to communicate with the web UI to prompt the user for some parameters, keep him informed of the progression and the potential errors. Everything that is related to the action is stored in this ActionQuery object, this object will be responsible to transfer all the infos about the action and all the updates.
 The ActionQuery object will make comings and goings between the execution of the action in the DCC and the UI. The parcours of an ActionQuery object could be represented like this: 
+
+### Commands
+
+Commands compose the actions. A command definition is a piece of standalone code that can be called from an action. You can think of them like a function.
+
+### Event loop
+
+Everything silex_client executes is executed in a secondary thread to avoid freezing the DCCs while executing. This thread is running an asyncio event loop that runs the tasks responsible to:
+
+- Communicate with the UI through websocket
+- Execute the commands of the actions.
+
+The EventLoop class is here to allow you to send tasks to the event loop. Some methods are present twice, one prefixed with async_ and one without. It means that the version with async_ is meant to be called from within the loop (from other tasks) and the one without, from the main thread. The reason is that the version without the async_ prefix will make sure to send the task to the event loop in a thread safe manner.
