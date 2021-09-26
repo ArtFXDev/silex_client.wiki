@@ -3,6 +3,7 @@
 
 🔧 Introduction:
 - [Getting Started](https://github.com/ArtFXDev/silex_client/wiki/Getting-Started)
+- [Core Contepts](https://github.com/ArtFXDev/silex_client/wiki/Core-Concepts)
 
 🚀 Development:
 - [Creating Actions](https://github.com/ArtFXDev/silex_client/wiki/Creating-Actions)
