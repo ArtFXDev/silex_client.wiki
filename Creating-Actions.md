@@ -51,7 +51,7 @@ Example:
     ...
 ```
 
-- To make only a step inherit from an step from an other action
+- To make only a step inherit from a step from an other action
 ```
 <action_name>:
   steps:
