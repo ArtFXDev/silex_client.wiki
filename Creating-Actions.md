@@ -39,7 +39,7 @@ The !inherit tag is used with two keywords arguments :
 - key: <path separated with "." to the desired key
 
 Example:
-- To make your entire action inherit from an other
+- To make your entire action inherit from another
 
 ```
 <action_name>: !inherit
