@@ -21,8 +21,12 @@ When an action is created, it is resolved according to the context it is created
 The idea is to have multiple definition of the same action, and silex_client will make sur to pick the right one according to the context. Since actions can inherit from each other, you can create base actions that will be reused in the different implementations of each actions.
 As an example, for one action publish, silex_client would have to chose according to a graph like this:
 
+[![action_graph](https://github.com/ArtFXDev/silex_client/blob/dev/docs/media/uml/action_inheritance.png?raw=true)](https://github.com/ArtFXDev/silex_client/blob/dev/docs/media/uml/action_inheritance.png?raw=true)
+
 An action is represented by an ActionQuery object. This object is meant to keep track of the progression of the action and to communicate with the web UI to prompt the user for some parameters, keep him informed of the progression and the potential errors. Everything that is related to the action is stored in this ActionQuery object, this object will be responsible to transfer all the infos about the action and all the updates.
 The ActionQuery object will make comings and goings between the execution of the action in the DCC and the UI. The parcours of an ActionQuery object could be represented like this: 
+
+[![action_pingpong](https://raw.githubusercontent.com/ArtFXDev/silex_client/dev/docs/media/uml/action_ping_ping.png?raw=true)](https://raw.githubusercontent.com/ArtFXDev/silex_client/dev/docs/media/uml/action_ping_ping.png?raw=true)
 
 ### Commands
 
