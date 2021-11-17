@@ -55,7 +55,7 @@ Example:
 ```
 <action_name>:
   steps:
-    <step_name>:
+    <step_name>: !inherit
       parent: "./<action_name>.yml"
       key: "<action_name>.steps.<step_name>"
       commands:
