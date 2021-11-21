@@ -9,6 +9,5 @@ You can use the provided rez_install.ps1 for Windows and rez_install.sh for Linu
 ### Installation
 ```
 cd path/to/silex_client/root
-rez build -i
+rez build —-install
 ```
-
