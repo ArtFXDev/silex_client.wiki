@@ -2,16 +2,18 @@ The Silex client repository implements some concepts that are bound to the Silex
 
 ### Context
 
-The Context object is the entry point for most things you can do with silex_client. It uses REZ to keep track of the context, and REZ's ephemerals to get the current shot, asset, project...
-For example to launch silex_client in the context of the sequence 20, of the shot 130 of the project MY_PROJECT, you would do:
+The Context object is a singleton-like object that keeps track of the context's data (shot, task, user, project...). You can get the context with the static method Silex.get().
+Silex gets all its data from the zou API, using the environment variable SILEX_ZOU_HOST. The context is defined by the environment variable SILEX_TASK_ID which is the id of the task entity in the zou database. The Context class will populate its metadata lazily from this ID.
+If you want to change context, you can set a different SILEX_TASK_ID, and set Context.is_outdated to true. The metadata will be recomputed when needed.
+
+You can also set the task id in the cli:
 
 ```
-rez env silex_client .project-==MY_PROJECT, .sequence-==20, .shot-==130
+silex action <action-name> --task-id <task-id>
+silex launch --dcc <dcc-name> --task-id <task-id>
 ```
 
-From this virtual environment you can launch silex_client any time you can and the context will be first checked, to make sure the entities exists on the database, and retrieved.
-
-The context is used multiple times, in silex_client, every actions you execute will be dependent of the context you are in.
+The context is used multiple times across silex, every actions you execute will be dependent of the context you were in when creating the action. The action creates its own copy when it is created, to prevent errors. If the context is changed while some commands are executing, it will not affect the running actions since they will work on their copy made when they where created.
 
 ### Actions
 
